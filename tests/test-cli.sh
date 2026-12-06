@@ -54,8 +54,6 @@ main() {
   assert_contains "$air" $'361285480\tKeynote'
   assert_contains "$air" $'361304891\tNumbers'
   assert_contains "$air" $'361309726\tPages'
-  assert_contains "$air" 'shell-integration-features = ssh-env,ssh-terminfo'
-  assert_contains "$air" 'theme = dark:Catppuccin Frappe,light:Catppuccin Latte'
   assert_contains "$air" 'Managed Starship and zsh configuration:'
   assert_contains "$air" 'work-dev() {'
   # Match the literal shell helper definition.
@@ -76,7 +74,12 @@ main() {
   assert_not_contains "$air" 'OrbStack Docker API bridge'
   assert_not_contains "$air" 'Local development TLS'
   assert_not_contains "$air" 'parallels'
-  assert_not_contains "$air" 'grok'
+  assert_contains "$air" 'cask "grok-build-app"'
+  assert_contains "$air" 'cask "rex-app"'
+  assert_contains "$air" 'cask "claude"'
+  assert_contains "$air" $'1569813296	1Password for Safari'
+  assert_not_contains "$air" 'ghostty'
+  assert_not_contains "$air" 'openai/tools/tart'
 
   personal="$("$ROOT/bin/mac" plan personal-mini)"
   assert_contains "$personal" "Moonlock: official MacPaw disk image"
@@ -86,7 +89,6 @@ main() {
   assert_not_contains "$personal" 'fastmail'
   assert_not_contains "$personal" 'chatgpt'
   assert_not_contains "$personal" 'parallels'
-  assert_not_contains "$personal" 'shell-integration-features'
   assert_contains "$personal" 'brew "starship"'
   assert_contains "$personal" 'cask "1password-cli"'
   assert_contains "$personal" 'Managed Starship and zsh configuration:'
@@ -94,7 +96,8 @@ main() {
   assert_not_contains "$personal" 'work-dev()'
   assert_not_contains "$personal" 'personal-dev()'
   assert_not_contains "$personal" 'dev-image'
-  assert_not_contains "$personal" 'cask "ghostty"'
+  assert_contains "$personal" 'brew "openai/tools/tart"'
+  assert_not_contains "$personal" 'cask "rex-app"'
   assert_contains "$personal" 'OrbStack Docker API bridge:'
   [[ "$personal" == *$'OrbStack Docker API bridge:\nstate: disabled'* ]] || fail 'personal bridge should default to disabled'
   assert_contains "$personal" 'Local development TLS:'
@@ -119,7 +122,8 @@ main() {
   assert_not_contains "$work" 'work-dev()'
   assert_not_contains "$work" 'personal-dev()'
   assert_not_contains "$work" 'dev-image'
-  assert_not_contains "$work" 'cask "ghostty"'
+  assert_not_contains "$work" 'brew "openai/tools/tart"'
+  assert_not_contains "$work" 'cask "rex-app"'
 
   if "$ROOT/bin/mac" plan unknown >/dev/null 2>&1; then
     fail "unknown profile was accepted"

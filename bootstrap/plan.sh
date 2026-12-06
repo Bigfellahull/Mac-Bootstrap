@@ -39,7 +39,6 @@ main() {
 
   print_tsv "Mac App Store" "$MAC_APP_STORE_FILE"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/google-drive.sh" plan "$profile"
-  "$MAC_BOOTSTRAP_ROOT/bootstrap/ghostty.sh" plan "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/starship.sh" plan "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/ssh.sh" plan "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/mountain-duck.sh" plan "$profile"

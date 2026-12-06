@@ -37,7 +37,10 @@ The Air receives the common applications plus:
 - Discord
 - Dropover
 - Fastmail
-- Ghostty
+- Rex
+- Claude Desktop
+- Grok Build
+- 1Password for Safari
 - Google Drive
 - Keynote, Numbers and Pages
 - Linear
@@ -52,7 +55,7 @@ The Air receives the common applications plus:
 ### Personal mini
 
 The personal mini receives the common applications plus CleanMyMac CLI and
-OrbStack. Support for an SSH-forwarded OrbStack Docker API
+OrbStack and Tart (`openai/tools/tart`). Support for an SSH-forwarded OrbStack Docker API
 bridge is available but disabled until a personal workload needs it. It also
 receives `mkcert` for commissioning a
 profile-specific local development CA and reusable VM server certificate.
@@ -138,7 +141,7 @@ without it after completing those installations.
 
 ## Boundaries
 
-- Air: graphical client applications, SSH, Tailscale, Zed, Ghostty, Starship and
+- Air: graphical client applications, SSH, Tailscale, Zed, Rex, Starship and
   1Password CLI and focused command-line shell tools.
 - Minis: Tailscale, Remote Login, OrbStack, 1Password CLI, CleanMyMac CLI and the shared shell tools.
 - Either mini, optionally: an SSH-forwarded OrbStack Docker API bridge, commissioned with a
@@ -157,7 +160,7 @@ Redis services, full Xcode and host language runtimes are outside every profile.
 
 The Air uses the same `work-dev` and `personal-dev` SSH aliases on the LAN and
 away. This repository manages routing through each mini over Tailscale to its
-Ubuntu machine. Ghostty, Zed and the shell helpers use those aliases.
+Ubuntu machine. Rex, Zed and the shell helpers use those aliases.
 
 Supply the minis' full Tailscale DNS names and macOS/Linux usernames in
 `~/.config/mac-bootstrap/ssh-air.tsv`, using `config/ssh/air.tsv.example` as a
@@ -193,9 +196,7 @@ command-scoped wrappers; they do not establish trust themselves. See
 
 ## macOS settings
 
-The bootstrap manages only explicitly declared macOS settings. The Air profile
-manages Ghostty's Catppuccin light/dark preferences, SSH environment and
-terminfo integration. All profiles manage a shared Starship prompt, zsh
+The bootstrap manages only explicitly declared macOS settings. All profiles manage a shared Starship prompt, zsh
 completion, autosuggestions, syntax highlighting, fzf and zoxide for local
 and SSH zsh sessions. Apply creates `~/.cache` and `~/.cache/starship` with
 mode `755` when missing, ensures owner access, and removes group/other write

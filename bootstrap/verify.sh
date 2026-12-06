@@ -144,11 +144,6 @@ main() {
     else
       fail "Mountain Duck bookmarks"
     fi
-    if "$MAC_BOOTSTRAP_ROOT/bootstrap/ghostty.sh" verify "$profile"; then
-      pass "Ghostty preferences and SSH integration"
-    else
-      fail "Ghostty preferences and SSH integration"
-    fi
   fi
   if "$MAC_BOOTSTRAP_ROOT/bootstrap/starship.sh" verify "$profile"; then
     pass "Starship zsh configuration"

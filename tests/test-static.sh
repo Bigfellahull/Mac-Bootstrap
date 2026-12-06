@@ -37,10 +37,6 @@ main() {
     rg -qx "brew \"$shell_formula\"" "$ROOT/config/Brewfile.common" \
       || fail "$shell_formula common formula is missing"
   done
-  rg -Fq 'shell-integration-features = ssh-env,ssh-terminfo' \
-    "$ROOT/config/ghostty/mac-bootstrap.conf" || fail "Ghostty SSH integration is missing"
-  rg -Fq 'theme = dark:Catppuccin Frappe,light:Catppuccin Latte' \
-    "$ROOT/config/ghostty/mac-bootstrap.conf" || fail "Ghostty theme is missing"
   rg -Fq 'eval "$(starship init zsh)"' \
     "$ROOT/bootstrap/starship.sh" || fail "Starship zsh initialization is missing"
   rg -Fq 'config/zsh/air.zsh' \
@@ -74,7 +70,7 @@ main() {
       || fail "$mini_profile local development TLS is not enabled"
   done
 
-  if rg -i '(grok|edge|whatsapp|moom|aseprite|adguard|imovie|recordly|cursor|github-desktop|redis-insight|datagrip)' \
+  if rg -i '(ghostty|edge|whatsapp|moom|aseprite|adguard|imovie|recordly|cursor|github-desktop|redis-insight|datagrip)' \
     "$ROOT/config"/Brewfile.* "$ROOT/config/app-store.air.tsv" "$ROOT/profiles"; then
     fail "an explicitly excluded application appears in a profile"
   fi
@@ -83,7 +79,7 @@ main() {
     fail "an excluded container runtime appears in a profile"
   fi
 
-  if rg -v '^(brew "(bat|fd|fzf|mas|mkcert|pngpaste|ripgrep|starship|zoxide|zsh-autosuggestions|zsh-syntax-highlighting)"|cask "[a-z0-9@+._-]+"|[[:space:]]*|#.*)$' "$ROOT/config"/Brewfile.*; then
+  if rg -v '^(tap "openai/tools"|brew "(openai/tools/tart|bat|fd|fzf|mas|mkcert|pngpaste|ripgrep|starship|zoxide|zsh-autosuggestions|zsh-syntax-highlighting)"|cask "[a-z0-9@+._-]+"|[[:space:]]*|#.*)$' "$ROOT/config"/Brewfile.*; then
     fail "a Brewfile contains an unexpected entry"
   fi
 

@@ -4,7 +4,7 @@
 
 ```text
 MacBook Air
-  apps / TablePlus / Zed / Ghostty / shell tools / Tailscale
+  apps / TablePlus / Zed / Rex / shell tools / Tailscale
                    |
                    | SSH and database tunnels
                    v
@@ -101,11 +101,7 @@ Homebrew paths, tab completion, fzf key bindings and completion, zoxide
 navigation, bat previews and the two zsh enhancements. These settings apply
 to local and SSH zsh sessions on macOS. The Air also installs development VM
 SSH and tmux helpers. All Mac profiles install 1Password CLI; authentication remains
-interactive and separate for work and personal accounts. Managed Air
-Ghostty preferences come from a dedicated fragment referenced by
-`~/.config/ghostty/config`; it selects Catppuccin light/dark themes and SSH
-environment and terminfo integration. Existing configuration outside managed
-fragments is preserved. Other application authentication, licences and
+interactive and separate for work and personal accounts. Other application authentication, licences and
 permissions stay interactive.
 
 ## Security boundary

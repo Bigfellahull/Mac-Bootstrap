@@ -41,7 +41,6 @@ apply_profile() {
   load_profile "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/homebrew.sh"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/applications.sh" "$profile"
-  "$MAC_BOOTSTRAP_ROOT/bootstrap/ghostty.sh" apply "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/starship.sh" apply "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/ssh.sh" apply "$profile"
   "$MAC_BOOTSTRAP_ROOT/bootstrap/mountain-duck.sh" apply "$profile"

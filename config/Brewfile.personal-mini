@@ -1,0 +1,2 @@
+tap "openai/tools"
+brew "openai/tools/tart"

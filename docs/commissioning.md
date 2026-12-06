@@ -42,7 +42,7 @@ separate work capability; commission it before relying on Windows builds.
 - [ ] Host fingerprints were verified, and all four SSH aliases reach the expected account.
 - [ ] Keychain/agent setup avoids repeated passphrase prompts.
 - [ ] Zed opens a remote project on each VM; its terminal reports the correct host and project path.
-- [ ] Ghostty/tmux sessions survive disconnect and reattach.
+- [ ] Rex/tmux sessions survive disconnect and reattach.
 - [ ] Mountain Duck shows separate work/personal Finder locations, with a verified file transfer through each.
 - [ ] Public roots are trusted by the intended browser; an HTTPS service works through an explicit Air SSH forward.
 - [ ] TablePlus connections use the matching mini and actual database port when needed.

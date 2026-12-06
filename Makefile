@@ -5,7 +5,6 @@ test:
 	./tests/test-moonlock.sh
 	./tests/test-homebrew.sh
 	./tests/test-google-drive.sh
-	./tests/test-ghostty.sh
 	./tests/test-starship.sh
 	./tests/test-tmux-reconnect.sh
 	./tests/test-dev-image.sh

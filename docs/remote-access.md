@@ -2,7 +2,7 @@
 
 `mac-bootstrap` owns the Air's OpenSSH aliases and routing, shell helpers and
 macOS access commissioning. `dev-machine` owns the Ubuntu machine names, Linux
-users and development environment. Ghostty, Zed and SSH clients use the same
+users and development environment. Rex, Zed and SSH clients use the same
 aliases.
 
 ## Routing
@@ -291,7 +291,7 @@ Air, apply the profile if needed:
 bin/mac apply air
 ```
 
-Open a new Ghostty tab with a local zsh session on the Air. Choose the command
+Open a new Rex tab with a local zsh session on the Air. Choose the command
 for the destination and session you want:
 
 | Action | Personal VM | Work VM |
@@ -318,7 +318,7 @@ After SSH exits, the helper restores terminal input settings, disables remote
 mouse/focus/paste reporting, restores the cursor, and leaves the alternate screen.
 It does not reset or clear terminal scrollback. The helpers bypass terminal SSH
 wrappers and connection multiplexing; both VMs must have the terminal's terminfo
-installed. The managed VM setup includes Ghostty terminfo. Ordinary `ssh` commands
+installed. Ordinary `ssh` commands
 are unaffected. Reload `~/.config/mac-bootstrap/air.zsh` or open a new terminal
 after updating; an already-running connection keeps its previous behaviour.
 
@@ -346,10 +346,6 @@ autosuggestions, syntax highlighting, tab completion, fzf bindings, bat
 previews and zoxide navigation as the Air. Suggestions and navigation use
 each machine's own history; bootstrap does not copy history or credentials.
 
-Ghostty runs on the Air, so its Catppuccin theme, font and window preferences
-continue to apply to the terminal displaying the SSH session. Its managed
-[SSH integration](https://ghostty.org/docs/features/ssh) provides terminal
-environment and terminfo support. Ghostty itself is not installed on the minis.
 The Ubuntu shells reached through `work-dev` and `personal-dev` are configured
 by `dev-machine`.
 
