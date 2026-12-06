@@ -169,6 +169,11 @@ main() {
       fail "Local development TLS CA, trust and leaf material"
     fi
   fi
+  if "$MAC_BOOTSTRAP_ROOT/bootstrap/moonlock.sh" verify "$profile"; then
+    pass "Moonlock"
+  else
+    fail "Moonlock"
+  fi
   verify_remote_login
   warn_about_excluded_software
 

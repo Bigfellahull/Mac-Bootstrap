@@ -353,10 +353,10 @@ environment and terminfo support. Ghostty itself is not installed on the minis.
 The Ubuntu shells reached through `work-dev` and `personal-dev` are configured
 by `dev-machine`.
 
-Both mini profiles install [1Password CLI](https://formulae.brew.sh/cask/1password-cli),
+All Mac profiles install [1Password CLI](https://formulae.brew.sh/cask/1password-cli),
 available as `op`. Check installation with `op --version`. Sign-in and any
-1Password integration setup remain interactive on each mini, using only that
-mini's work or personal account.
+1Password integration setup remain interactive on each Mac. Keep work and
+personal mini accounts separate.
 
 Both mini profiles also install
 [CleanMyMac CLI](https://formulae.brew.sh/cask/cleanmymac-cli), available as

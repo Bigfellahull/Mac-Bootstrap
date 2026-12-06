@@ -2,6 +2,7 @@
 
 test:
 	./tests/test-cli.sh
+	./tests/test-moonlock.sh
 	./tests/test-homebrew.sh
 	./tests/test-google-drive.sh
 	./tests/test-ghostty.sh

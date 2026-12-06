@@ -32,6 +32,7 @@ main() {
   printf 'machine kind: %s\n' "$MAC_PROFILE_KIND"
 
   print_brewfile "config/Brewfile.common"
+  "$MAC_BOOTSTRAP_ROOT/bootstrap/moonlock.sh" plan "$profile"
   for brewfile in "${MAC_PROFILE_BREWFILES[@]}"; do
     print_brewfile "$brewfile"
   done

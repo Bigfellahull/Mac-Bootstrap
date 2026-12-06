@@ -98,7 +98,7 @@ create VMs or establish certificate trust.
 
 ## 3. Finish the shared Mac setup
 
-**On each Mac:** open 1Password, Tailscale and CleanMyMac. Complete sign-ins,
+**On each Mac:** open 1Password, Tailscale, CleanMyMac and Moonlock. Complete sign-ins,
 licences and required permissions. Restart the terminal to load the managed
 shell settings. Enable Tailscale MagicDNS and choose distinct stable names for
 the minis. Record each mini's full Tailscale DNS name privately.

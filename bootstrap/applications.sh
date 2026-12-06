@@ -22,6 +22,7 @@ main() {
 
   "$MAC_BOOTSTRAP_ROOT/bootstrap/google-drive.sh" apply "$profile"
   install_brewfile "config/Brewfile.common"
+  "$MAC_BOOTSTRAP_ROOT/bootstrap/moonlock.sh" apply "$profile"
   for brewfile in "${MAC_PROFILE_BREWFILES[@]}"; do
     install_brewfile "$brewfile"
   done

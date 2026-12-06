@@ -51,16 +51,16 @@ The Air receives the common applications plus:
 
 ### Personal mini
 
-The personal mini receives the common applications plus 1Password CLI,
-CleanMyMac CLI and OrbStack. Support for an SSH-forwarded OrbStack Docker API
+The personal mini receives the common applications plus CleanMyMac CLI and
+OrbStack. Support for an SSH-forwarded OrbStack Docker API
 bridge is available but disabled until a personal workload needs it. It also
 receives `mkcert` for commissioning a
 profile-specific local development CA and reusable VM server certificate.
 
 ### Work mini
 
-The work mini receives the common applications, 1Password CLI, CleanMyMac CLI,
-OneDrive, OrbStack and Parallels Desktop.
+The work mini receives the common applications, CleanMyMac CLI, OneDrive,
+OrbStack and Parallels Desktop.
 It can opt into an SSH-forwarded OrbStack Docker API bridge for
 development processes that need direct API access from the Ubuntu VM. It also
 receives `mkcert` for its own local development TLS authority.
@@ -72,11 +72,18 @@ OneDrive sign-in, sync selection and macOS File Sharing remain manual. See
 
 Every Mac receives:
 
-- 1Password
+- 1Password and 1Password CLI (`op`)
 - CleanMyMac
+- [Moonlock](https://macpaw.com/download/moonlock)
 - Tailscale
 - Starship, bat, fd, fzf, ripgrep and zoxide
 - zsh-autosuggestions and zsh-syntax-highlighting
+
+Moonlock is installed from MacPaw’s official disk image after code-signature
+and Gatekeeper checks. Existing installations in `/Applications` or
+`~/Applications` are preserved; use Moonlock’s in-app updater for updates.
+Installing a new copy requires write access to `/Applications`; otherwise,
+install it from the link above and rerun bootstrap.
 
 Authentication, subscription activation, privacy permissions and network
 extension approval remain interactive.
@@ -132,7 +139,7 @@ without it after completing those installations.
 ## Boundaries
 
 - Air: graphical client applications, SSH, Tailscale, Zed, Ghostty, Starship and
-  focused command-line shell tools.
+  1Password CLI and focused command-line shell tools.
 - Minis: Tailscale, Remote Login, OrbStack, 1Password CLI, CleanMyMac CLI and the shared shell tools.
 - Either mini, optionally: an SSH-forwarded OrbStack Docker API bridge, commissioned with a
   dedicated VM key.

@@ -100,7 +100,7 @@ autosuggestions and zsh syntax highlighting. A shared zsh fragment enables
 Homebrew paths, tab completion, fzf key bindings and completion, zoxide
 navigation, bat previews and the two zsh enhancements. These settings apply
 to local and SSH zsh sessions on macOS. The Air also installs development VM
-SSH and tmux helpers. Both minis install 1Password CLI; authentication remains
+SSH and tmux helpers. All Mac profiles install 1Password CLI; authentication remains
 interactive and separate for work and personal accounts. Managed Air
 Ghostty preferences come from a dedicated fragment referenced by
 `~/.config/ghostty/config`; it selects Catppuccin light/dark themes and SSH

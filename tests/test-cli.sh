@@ -42,6 +42,7 @@ main() {
   [[ "$profiles" == $'air\npersonal-mini\nwork-mini' ]] || fail "profile list is incorrect"
 
   air="$("$ROOT/bin/mac" plan air)"
+  assert_contains "$air" "Moonlock: official MacPaw disk image"
   assert_contains "$air" 'cask "tableplus"'
   assert_contains "$air" 'cask "alcove"'
   assert_contains "$air" 'cask "chatgpt"'
@@ -68,7 +69,7 @@ main() {
   assert_contains "$air" 'alias personal-devs='"'"'command ssh personal-dev "tmux ls"'"'"''
   assert_contains "$air" 'Managed Air SSH routing:'
   assert_contains "$air" 'using Tailscale everywhere'
-  assert_not_contains "$air" 'cask "1password-cli"'
+  assert_contains "$air" 'cask "1password-cli"'
   assert_not_contains "$air" 'recordly'
   assert_not_contains "$air" 'datagrip'
   assert_not_contains "$air" 'orbstack'
@@ -78,6 +79,7 @@ main() {
   assert_not_contains "$air" 'grok'
 
   personal="$("$ROOT/bin/mac" plan personal-mini)"
+  assert_contains "$personal" "Moonlock: official MacPaw disk image"
   assert_contains "$personal" 'cask "1password"'
   assert_contains "$personal" 'cask "orbstack"'
   assert_not_contains "$personal" 'tableplus'
@@ -99,6 +101,7 @@ main() {
   assert_contains "$personal" 'bin/local-dev-tls init personal-mini'
 
   work="$("$ROOT/bin/mac" plan work-mini)"
+  assert_contains "$work" "Moonlock: official MacPaw disk image"
   assert_contains "$work" 'cask "1password"'
   assert_contains "$work" 'cask "orbstack"'
   assert_contains "$work" 'cask "parallels"'
