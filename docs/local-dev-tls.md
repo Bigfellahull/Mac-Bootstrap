@@ -76,7 +76,7 @@ leaf keys that match the CA key.
 Export a new, exact handoff directory:
 
 ```bash
-bin/local-dev-tls export work-mini /private/tmp/work-local-dev-tls
+bin/local-dev-tls export work-mini "${TMPDIR:?}/work-local-dev-tls"
 ```
 
 Transfer that directory only to the matching VM through an authenticated local
@@ -113,7 +113,7 @@ the CA has fewer than one year remaining. Reissue the leaf explicitly:
 
 ```bash
 bin/local-dev-tls renew work-mini
-bin/local-dev-tls export work-mini /private/tmp/work-local-dev-tls-renewed
+bin/local-dev-tls export work-mini "${TMPDIR:?}/work-local-dev-tls-renewed"
 ```
 
 Import the renewed handoff into the matching VM and retest representative

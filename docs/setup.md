@@ -186,7 +186,7 @@ belong to this terminal only; repeat them if you open a new one.
 role=personal  # use work on the work mini
 vm="$role-dev"
 mac_profile="$role-mini"
-handoff="/private/tmp/$role-local-dev-tls"
+handoff="${TMPDIR:?}/$role-local-dev-tls"
 guest_handoff="/tmp/$role-local-dev-tls"
 cd ~/Downloads/Mac-Bootstrap
 bin/local-dev-tls init "$mac_profile"
