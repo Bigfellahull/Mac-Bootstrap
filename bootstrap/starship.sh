@@ -10,8 +10,6 @@ config_target="$HOME/.config/starship.toml"
 cache_directories=("$HOME/.cache" "$HOME/.cache/starship")
 managed_zsh_sources=("$MAC_BOOTSTRAP_ROOT/config/zsh/common.zsh")
 managed_zsh_targets=("$HOME/.config/mac-bootstrap/common.zsh")
-image_helper_source="$MAC_BOOTSTRAP_ROOT/bin/dev-image"
-image_helper_target="$HOME/.config/mac-bootstrap/dev-image"
 zsh_config="$HOME/.zshrc"
 temporary_zsh_config=
 managed_block_start='# mac-bootstrap: managed Air shell integration'
@@ -138,11 +136,6 @@ apply_config() {
     validate_regular_target "${managed_zsh_targets[$index]}"
   done
   validate_regular_target "$zsh_config"
-  if [[ "$MAC_PROFILE_KIND" == air ]]; then
-    validate_regular_target "$image_helper_target"
-    path_has_no_symlinked_home_components "$image_helper_target" \
-      || die "Refusing a symlinked image helper installation path."
-  fi
   prepare_zsh_config "$(dirname "$zsh_config")" \
     || die "Existing zsh configuration is invalid or has an incomplete managed block."
 
@@ -157,10 +150,6 @@ apply_config() {
       install -m 0644 "${managed_zsh_sources[$index]}" "${managed_zsh_targets[$index]}"
     fi
   done
-
-  if [[ "$MAC_PROFILE_KIND" == air ]]; then
-    install -m 0755 "$image_helper_source" "$image_helper_target"
-  fi
 
   if [[ -f "$zsh_config" ]] && cmp -s "$zsh_config" "$temporary_zsh_config"; then
     info "Starship and shell enhancements are already configured for zsh"
@@ -183,11 +172,6 @@ verify_config() {
   verify_cache_permissions || return 1
   [[ -f "$config_target" && ! -L "$config_target" ]] || return 1
   [[ -f "$zsh_config" && ! -L "$zsh_config" ]] || return 1
-  if [[ "$MAC_PROFILE_KIND" == air ]]; then
-    [[ -x "$image_helper_target" && ! -L "$image_helper_target" ]] || return 1
-    path_has_no_symlinked_home_components "$image_helper_target" || return 1
-    cmp -s "$image_helper_source" "$image_helper_target" || return 1
-  fi
   cmp -s "$config_source" "$config_target" || return 1
   for index in "${!managed_zsh_targets[@]}"; do
     [[ -f "${managed_zsh_targets[$index]}" && ! -L "${managed_zsh_targets[$index]}" ]] || return 1
@@ -223,9 +207,6 @@ main() {
         printf '%s <- %s\n' "${managed_zsh_targets[$index]}" "${managed_zsh_sources[$index]}"
         sed 's/^/  /' "${managed_zsh_sources[$index]}"
       done
-      if [[ "$MAC_PROFILE_KIND" == air ]]; then
-        printf '%s <- %s\n' "$image_helper_target" "$image_helper_source"
-      fi
       for zsh_line in "${zsh_lines[@]}"; do
         printf '%s: %s\n' "$zsh_config" "$zsh_line"
       done

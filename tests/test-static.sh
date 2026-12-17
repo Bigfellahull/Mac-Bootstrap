@@ -32,7 +32,6 @@ main() {
   rg -qx 'cask "fastmail"' "$ROOT/config/Brewfile.air" || fail "Fastmail Air manifest is missing"
   rg -qx 'cask "microsoft-teams"' "$ROOT/config/Brewfile.air" || fail "Microsoft Teams Air manifest is missing"
   rg -qx 'brew "starship"' "$ROOT/config/Brewfile.common" || fail "Starship common formula is missing"
-  rg -qx 'brew "pngpaste"' "$ROOT/config/Brewfile.air" || fail "pngpaste Air formula is missing"
   for shell_formula in bat fd fzf ripgrep zoxide zsh-autosuggestions zsh-syntax-highlighting; do
     rg -qx "brew \"$shell_formula\"" "$ROOT/config/Brewfile.common" \
       || fail "$shell_formula common formula is missing"
@@ -79,7 +78,7 @@ main() {
     fail "an excluded container runtime appears in a profile"
   fi
 
-  if rg -v '^(tap "openai/tools"|brew "(openai/tools/tart|bat|fd|fzf|mas|mkcert|pngpaste|ripgrep|starship|zoxide|zsh-autosuggestions|zsh-syntax-highlighting)"|cask "[a-z0-9@+._-]+"|[[:space:]]*|#.*)$' "$ROOT/config"/Brewfile.*; then
+  if rg -v '^(tap "openai/tools"|brew "(openai/tools/tart|bat|fd|fzf|mas|mkcert|ripgrep|starship|zoxide|zsh-autosuggestions|zsh-syntax-highlighting)"|cask "[a-z0-9@+._-]+"|[[:space:]]*|#.*)$' "$ROOT/config"/Brewfile.*; then
     fail "a Brewfile contains an unexpected entry"
   fi
 

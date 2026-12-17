@@ -95,7 +95,6 @@ main() {
   assert_contains "$personal" 'compinit'
   assert_not_contains "$personal" 'work-dev()'
   assert_not_contains "$personal" 'personal-dev()'
-  assert_not_contains "$personal" 'dev-image'
   assert_contains "$personal" 'brew "openai/tools/tart"'
   assert_not_contains "$personal" 'cask "rex-app"'
   assert_contains "$personal" 'OrbStack Docker API bridge:'
@@ -121,7 +120,6 @@ main() {
   assert_contains "$work" 'compinit'
   assert_not_contains "$work" 'work-dev()'
   assert_not_contains "$work" 'personal-dev()'
-  assert_not_contains "$work" 'dev-image'
   assert_not_contains "$work" 'brew "openai/tools/tart"'
   assert_not_contains "$work" 'cask "rex-app"'
 

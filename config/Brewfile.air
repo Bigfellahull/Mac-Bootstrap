@@ -1,5 +1,4 @@
 brew "mas"
-brew "pngpaste"
 
 cask "alcove"
 cask "backdrop"

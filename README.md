@@ -168,9 +168,7 @@ template. Bootstrap installs the SSH routes when these local settings exist;
 verification reports missing setup. Keys, authorisation and host trust remain
 explicit commissioning steps. See [Air SSH access](docs/remote-access.md).
 
-The Air's `work-image` and `personal-image` helpers transfer a clipboard image
-to the selected VM and copy an inspection prompt for pasting into Codex. Images remain until explicitly cleaned. See
-[remote image transfer and cleanup](docs/remote-access.md#images-in-remote-codex-sessions).
+See [transferring files to development VMs](docs/remote-access.md#transferring-files-to-development-vms) for screenshots and longer-lived inputs.
 
 ## OrbStack Docker API bridge
 

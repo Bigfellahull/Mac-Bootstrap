@@ -1,7 +1,5 @@
 unalias work-dev 2>/dev/null || true
 unalias personal-dev 2>/dev/null || true
-unalias work-image 2>/dev/null || true
-unalias personal-image 2>/dev/null || true
 
 # Run in a subshell so signal traps and terminal state stay local to this connection.
 _mac_bootstrap_tmux() (
@@ -64,16 +62,6 @@ work-dev() {
 
 personal-dev() {
   _mac_bootstrap_tmux personal-dev "${1:-dev}"
-}
-
-# Send a clipboard image to the work VM, or clean its stored images.
-work-image() {
-  "$HOME/.config/mac-bootstrap/dev-image" "${1-send}" work-dev "${@:2}"
-}
-
-# Send a clipboard image to the personal VM, or clean its stored images.
-personal-image() {
-  "$HOME/.config/mac-bootstrap/dev-image" "${1-send}" personal-dev "${@:2}"
 }
 
 # Bypass terminal SSH wrappers for one-shot commands to avoid setup replay.
