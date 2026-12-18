@@ -108,7 +108,7 @@ certificate_is_server_leaf() {
   certificate_text="$(/usr/bin/openssl x509 -in "$certificate" -noout -text)" || return 1
   grep -Fq 'CA:FALSE' <<<"$certificate_text" || return 1
   /usr/bin/openssl x509 -in "$certificate" -noout -purpose \
-    | grep -Fqx 'SSL server : Yes'
+    | grep -Fx 'SSL server : Yes' >/dev/null
 }
 
 verify_ca_state() {
@@ -122,7 +122,7 @@ verify_ca_state() {
   /usr/bin/openssl x509 -in "$ca_root/rootCA.pem" -checkend 31536000 -noout >/dev/null \
     || return 1
   /usr/bin/openssl x509 -in "$ca_root/rootCA.pem" -noout -text \
-    | grep -Fq 'CA:TRUE' || return 1
+    | grep -F 'CA:TRUE' >/dev/null || return 1
   keys_match "$ca_root/rootCA.pem" "$ca_root/rootCA-key.pem"
 }
 

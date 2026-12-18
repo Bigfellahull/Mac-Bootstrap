@@ -116,7 +116,7 @@ main() {
   issue_material
   replace_bundle
   /usr/bin/openssl x509 -in "$bundle_directory/localhost.pem" -noout -text \
-    | grep -Fq 'CA:FALSE' || fail "issued leaf certificate lacks CA:FALSE"
+    | grep -F 'CA:FALSE' >/dev/null || fail "issued leaf certificate lacks CA:FALSE"
 
   expected_sans='DNS:localhost,IP:127.0.0.1,IP:::1,DNS:dev.localhost,DNS:*.dev.localhost'
 
