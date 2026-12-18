@@ -91,37 +91,6 @@ main() {
   rm "$new_home/.cache"
   mv "$new_home/cache-original" "$new_home/.cache"
 
-  actual="$(HOME="$new_home" zsh -fc '
-    source "$HOME/.config/mac-bootstrap/air.zsh"
-    _mac_bootstrap_tmux() { printf "%s\n" "$@"; }
-    work-dev "feature branch"
-  ')"
-  [[ "$actual" == $'work-dev\nfeature branch' ]] || \
-    fail "work development VM function did not quote the requested session"
-
-  actual="$(HOME="$new_home" zsh -fc '
-    source "$HOME/.config/mac-bootstrap/air.zsh"
-    _mac_bootstrap_tmux() { printf "%s\n" "$@"; }
-    personal-dev
-  ')"
-  [[ "$actual" == $'personal-dev\ndev' ]] || \
-    fail "personal development VM function did not use the default session"
-
-  mkdir -p "$test_directory/mock-bin"
-  cat > "$test_directory/mock-bin/ssh" <<'EOF'
-#!/bin/sh
-printf '%s\n' "$@"
-EOF
-  chmod +x "$test_directory/mock-bin/ssh"
-  actual="$(HOME="$new_home" PATH="$test_directory/mock-bin:$PATH" zsh -fc '
-    ssh() { print -u2 "unexpected SSH wrapper invocation"; return 1; }
-    source "$HOME/.config/mac-bootstrap/air.zsh"
-    eval work-devs
-    eval personal-devs
-  ')"
-  [[ "$actual" == $'work-dev\ntmux ls\npersonal-dev\ntmux ls' ]] || \
-    fail "development VM session-list aliases are incorrect"
-
   existing_home="$test_directory/existing-home"
   mkdir -p "$existing_home/.config"
   printf '%s\n' '# existing shell configuration' > "$existing_home/.zshrc"
@@ -148,11 +117,11 @@ EOF
   HOME="$inactive_home" "$ROOT/bootstrap/starship.sh" verify air || \
     fail "inactive legacy zsh integration was not repaired"
   actual="$(HOME="$inactive_home" zsh -fc '
-    starship() { return 0; }
+    starship() { print -r -- "typeset -g prompt_loaded=yes"; }
     source "$HOME/.zshrc"
-    whence -w work-dev
+    print -r -- "${prompt_loaded:-no}"
   ')"
-  [[ "$actual" == 'work-dev: function' ]] || \
+  [[ "$actual" == yes ]] || \
     fail "managed zsh integration does not execute at top level"
 
   symlink_home="$test_directory/symlink-home"
@@ -173,14 +142,13 @@ EOF
     HOME="$mini_home" "$ROOT/bootstrap/starship.sh" apply "$mini_profile" >/dev/null
     cmp -s "$mini_home/.zshrc" "$mini_home/expected.zshrc" || fail "mini apply is not idempotent"
     [[ ! -e "$mini_home/.config/mac-bootstrap/air.zsh" ]] || \
-      fail "Air helpers were installed on a mini profile"
+      fail "Air configuration was installed on a mini profile"
     actual="$(HOME="$mini_home" zsh -dfi -c '
       unsetopt zle
       starship() { print "export STARSHIP_INITIALISED=yes"; }
       source "$HOME/.zshrc"
       [[ "$EXISTING_SETTING" == preserved && "$STARSHIP_INITIALISED" == yes ]] || exit 1
       (( $+functions[compdef] )) || exit 1
-      (( ! $+functions[work-dev] && ! $+functions[personal-dev] )) || exit 1
       print ready
     ')"
     [[ "$actual" == ready ]] || fail "mini interactive shell did not initialise"

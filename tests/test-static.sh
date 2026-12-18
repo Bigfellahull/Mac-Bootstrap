@@ -48,18 +48,6 @@ main() {
     "$ROOT/config/zsh/common.zsh" || fail "zsh autosuggestions are not loaded"
   rg -Fq 'zsh-syntax-highlighting.zsh' \
     "$ROOT/config/zsh/common.zsh" || fail "zsh syntax highlighting is not loaded"
-  rg -Fqx 'work-dev() {' \
-    "$ROOT/config/zsh/air.zsh" || fail "work development VM function is missing"
-  rg -Fqx '  _mac_bootstrap_tmux work-dev "${1:-dev}"' \
-    "$ROOT/config/zsh/air.zsh" || fail "work development VM function is incorrect"
-  rg -Fqx 'personal-dev() {' \
-    "$ROOT/config/zsh/air.zsh" || fail "personal development VM function is missing"
-  rg -Fqx '  _mac_bootstrap_tmux personal-dev "${1:-dev}"' \
-    "$ROOT/config/zsh/air.zsh" || fail "personal development VM function is incorrect"
-  rg -Fqx "alias work-devs='command ssh work-dev \"tmux ls\"'" \
-    "$ROOT/config/zsh/air.zsh" || fail "work development session-list alias is missing"
-  rg -Fqx "alias personal-devs='command ssh personal-dev \"tmux ls\"'" \
-    "$ROOT/config/zsh/air.zsh" || fail "personal development session-list alias is missing"
   rg -qx 'MAC_ORBSTACK_API_BRIDGE=disabled' \
     "$ROOT/profiles/work-mini.env" || fail "work OrbStack API bridge is not disabled by default"
   rg -qx 'MAC_ORBSTACK_API_BRIDGE=disabled' \

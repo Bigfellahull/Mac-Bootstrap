@@ -201,8 +201,7 @@ mode `755` when missing, ensures owner access, and removes group/other write
 permissions from these directories. Stricter existing permissions and all cache
 contents are preserved; verification checks the directory permissions. Symlinked
 or differently owned cache directories require manual review.
-Development VM helpers belong to the Air profile.
-Ubuntu Bash and tmux prompt configuration belongs to `dev-machine`. Dock,
+Ubuntu Bash prompt configuration belongs to `dev-machine`. Dock,
 Finder, keyboard, trackpad, screenshot, power and Remote Login settings remain
 operator-controlled as
 described in [`docs/settings.md`](docs/settings.md).

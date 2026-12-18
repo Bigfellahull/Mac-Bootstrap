@@ -238,7 +238,7 @@ passphrase-protected on disk. See
 A VM connection authenticates twice: first to the mini's macOS account, then
 to OrbStack. Without a loaded key or Keychain access, both connections may ask
 for the same passphrase. Both SSH clients run on the Air; agent forwarding to
-the mini is not needed. The tmux helpers use these same SSH settings.
+the mini is not needed.
 
 To check which keys are loaded on the Air:
 
@@ -281,61 +281,6 @@ described in [database access](tableplus.md).
 
 Usernames, Tailscale account names, private keys and host trust remain local.
 Bootstrap never creates keys, modifies authorised keys or accepts host keys.
-
-## tmux helpers on the Air
-
-The Air profile installs the helpers. From the `Mac-Bootstrap` checkout on the
-Air, apply the profile if needed:
-
-```bash
-bin/mac apply air
-```
-
-Open a new Rex tab with a local zsh session on the Air. Choose the command
-for the destination and session you want:
-
-| Action | Personal VM | Work VM |
-|---|---|---|
-| Create or attach to the default `dev` session | `personal-dev` | `work-dev` |
-| Create or attach to a named session | `personal-dev my-session` | `work-dev my-session` |
-| List existing sessions | `personal-devs` | `work-devs` |
-
-The connection helpers retry SSH failures after 2, 5, 10, then 15 seconds
-(capped at 15 seconds), allowing reattachment after laptop sleep or network
-changes. SSH keepalives detect an unresponsive connection; detection and network
-recovery can take time. Press Ctrl+C during the retry wait to cancel. While
-attached, Ctrl+C still goes to the remote application; detach with Ctrl+B then D
-to return to the Air without reconnecting.
-
-The initial connection creates or attaches to the named session. Recovery only
-attaches to that exact session: if the VM restarted or the session was removed,
-the helper stops rather than silently starting a replacement. Run the helper
-again explicitly to create a new session. SSH status 255 also covers authentication
-and configuration failures; read the SSH diagnostic and cancel retries to fix
-those errors. Other exit statuses stop immediately.
-
-After SSH exits, the helper restores terminal input settings, disables remote
-mouse/focus/paste reporting, restores the cursor, and leaves the alternate screen.
-It does not reset or clear terminal scrollback. The helpers bypass terminal SSH
-wrappers and connection multiplexing; both VMs must have the terminal's terminfo
-installed. Ordinary `ssh` commands
-are unaffected. Reload `~/.config/mac-bootstrap/air.zsh` or open a new terminal
-after updating; an already-running connection keeps its previous behaviour.
-
-For example, connect to the personal VM's default session:
-
-```bash
-personal-dev
-```
-
-With the default tmux key bindings, press **Ctrl+B**, release both keys, then
-press **D** to detach and return to the Air. The session keeps running in the
-VM. Run `personal-dev` again to reattach. VM restarts end its tmux sessions.
-
-The helpers use the SSH aliases and the Air's Keychain settings above, so they
-do not require separate keys or passphrase setup. If a helper is not recognised
-after applying the profile, open a new local terminal tab on the Air. Session
-listing may report no server running until the first session has been created.
 
 ## Shell experience on the minis
 

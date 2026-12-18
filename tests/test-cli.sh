@@ -55,16 +55,6 @@ main() {
   assert_contains "$air" $'361304891\tNumbers'
   assert_contains "$air" $'361309726\tPages'
   assert_contains "$air" 'Managed Starship and zsh configuration:'
-  assert_contains "$air" 'work-dev() {'
-  # Match the literal shell helper definition.
-  # shellcheck disable=SC2016
-  assert_contains "$air" '_mac_bootstrap_tmux work-dev "${1:-dev}"'
-  assert_contains "$air" 'personal-dev() {'
-  # Match the literal shell helper definition.
-  # shellcheck disable=SC2016
-  assert_contains "$air" '_mac_bootstrap_tmux personal-dev "${1:-dev}"'
-  assert_contains "$air" 'alias work-devs='"'"'command ssh work-dev "tmux ls"'"'"''
-  assert_contains "$air" 'alias personal-devs='"'"'command ssh personal-dev "tmux ls"'"'"''
   assert_contains "$air" 'Managed Air SSH routing:'
   assert_contains "$air" 'using Tailscale everywhere'
   assert_contains "$air" 'cask "1password-cli"'
@@ -93,8 +83,6 @@ main() {
   assert_contains "$personal" 'cask "1password-cli"'
   assert_contains "$personal" 'Managed Starship and zsh configuration:'
   assert_contains "$personal" 'compinit'
-  assert_not_contains "$personal" 'work-dev()'
-  assert_not_contains "$personal" 'personal-dev()'
   assert_contains "$personal" 'brew "openai/tools/tart"'
   assert_not_contains "$personal" 'cask "rex-app"'
   assert_contains "$personal" 'OrbStack Docker API bridge:'
@@ -118,8 +106,6 @@ main() {
   assert_contains "$work" 'cask "1password-cli"'
   assert_contains "$work" 'Managed Starship and zsh configuration:'
   assert_contains "$work" 'compinit'
-  assert_not_contains "$work" 'work-dev()'
-  assert_not_contains "$work" 'personal-dev()'
   assert_not_contains "$work" 'brew "openai/tools/tart"'
   assert_not_contains "$work" 'cask "rex-app"'
 

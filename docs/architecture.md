@@ -99,8 +99,8 @@ All profiles install Starship, fzf, zoxide, fd, ripgrep, bat, zsh
 autosuggestions and zsh syntax highlighting. A shared zsh fragment enables
 Homebrew paths, tab completion, fzf key bindings and completion, zoxide
 navigation, bat previews and the two zsh enhancements. These settings apply
-to local and SSH zsh sessions on macOS. The Air also installs development VM
-SSH and tmux helpers. All Mac profiles install 1Password CLI; authentication remains
+to local and SSH zsh sessions on macOS. The Air also configures SSH routing for
+development VMs. All Mac profiles install 1Password CLI; authentication remains
 interactive and separate for work and personal accounts. Other application authentication, licences and
 permissions stay interactive.
 

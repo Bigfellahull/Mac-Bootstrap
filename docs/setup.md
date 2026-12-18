@@ -516,10 +516,8 @@ and language servers run in Ubuntu. Use this remote workflow for development;
 opening the Finder-mounted folder as a local project would use the Air's tools.
 See [Zed remote development](https://zed.dev/docs/remote-development).
 
-**In a fresh Rex terminal on the Air:** run `personal-dev` or `work-dev` to
-open the managed tmux helper. Detach with Ctrl+B, then D; rerun the helper and
-confirm the session survives. Use `personal-devs` or `work-devs` to list sessions.
-Use plain `ssh personal-dev`/`ssh work-dev` when you want a shell without tmux.
+**In a fresh Rex terminal on the Air**, run `ssh personal-dev` or `ssh work-dev`
+to confirm that each SSH alias reaches the intended Ubuntu VM.
 
 ## 13. Connect Finder with Mountain Duck
 
@@ -600,7 +598,7 @@ bootstrap/verify.sh
 Require zero failures and account for every warning, including intentionally
 deferred Windows or provider authentication. Complete one real project's
 restore/build/test workflow, HTTPS and database access. Check SSH/Zed from
-another network, tmux reconnection, and a file transfer for each Finder mount.
+another network, Rex reconnection, and a file transfer for each Finder mount.
 The [acceptance checklist](commissioning.md) records what the automated checks
 do not prove. Back up private configuration and important database/source state;
 a destructive rebuild rehearsal is a separate recovery exercise.
