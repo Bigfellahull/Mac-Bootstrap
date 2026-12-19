@@ -160,7 +160,7 @@ Redis services, full Xcode and host language runtimes are outside every profile.
 
 The Air uses the same `work-dev` and `personal-dev` SSH aliases on the LAN and
 away. This repository manages routing through each mini over Tailscale to its
-Ubuntu machine. Rex, Zed and the shell helpers use those aliases.
+Ubuntu machine. Rex, Zed and OpenSSH use those aliases.
 
 Supply the minis' full Tailscale DNS names and macOS/Linux usernames in
 `~/.config/mac-bootstrap/ssh-air.tsv`, using `config/ssh/air.tsv.example` as a

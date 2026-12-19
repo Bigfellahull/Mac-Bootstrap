@@ -1,7 +1,7 @@
 # Air SSH access
 
-`mac-bootstrap` owns the Air's OpenSSH aliases and routing, shell helpers and
-macOS access commissioning. `dev-machine` owns the Ubuntu machine names, Linux
+`mac-bootstrap` owns the Air's OpenSSH aliases, routing and macOS access
+commissioning. `dev-machine` owns the Ubuntu machine names, Linux
 users and development environment. Rex, Zed and SSH clients use the same
 aliases.
 
