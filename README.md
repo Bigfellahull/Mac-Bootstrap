@@ -170,6 +170,37 @@ explicit commissioning steps. See [Air SSH access](docs/remote-access.md).
 
 See [transferring files to development VMs](docs/remote-access.md#transferring-files-to-development-vms) for screenshots and longer-lived inputs.
 
+## OrbStack build cache
+
+On a mini with OrbStack running, preview the local build cache policy for its
+profile. Use the second command only during a maintenance window. Applying
+a change restarts Docker and interrupts running containers.
+
+```bash
+bin/mac build-cache personal-mini
+bin/mac build-cache personal-mini --apply
+docker buildx inspect orbstack
+```
+
+Use `work-mini` on the work host. Normal profile setup never applies this
+policy. The command requires `jq` and an existing OrbStack engine configuration.
+It replaces `builder.gc`, saves a private copy of the previous configuration
+alongside the original and preserves other settings. An unchanged policy
+skips the restart. To roll back, restore the previous settings through
+`orb config docker` during a maintenance window.
+
+| Profile | Cache reserve | Target |
+| --- | ---: | ---: |
+| Personal mini | 5 GiB | 10 GiB |
+| Work mini | 10 GiB | 25 GiB |
+
+BuildKit first considers cache unused for 14 days above the reserve, then
+applies size pressure. These are periodic collection targets. Active builds
+and layers shared with images can affect reported usage. Override the
+positive integers `CACHE_RESERVE_GB`, `CACHE_TARGET_GB` and `CACHE_STALE_DAYS`
+for both preview and apply. The reserve must be below the target. Monitor
+usage with `docker system df` and `docker buildx du --format=pretty`.
+
 ## OrbStack Docker API bridge
 
 An opted-in work or personal VM can reach the Mac's user-owned OrbStack socket through an encrypted

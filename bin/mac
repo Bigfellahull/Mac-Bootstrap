@@ -11,6 +11,7 @@ usage() {
   cat <<'EOF'
 Usage:
   bin/mac list
+  bin/mac build-cache personal-mini|work-mini [--apply]
   bin/mac plan <profile>
   bin/mac apply <profile> [--skip-app-store]
   bin/mac verify <profile> [--skip-app-store]
@@ -57,6 +58,10 @@ main() {
   local command="${1:-}"
 
   case "$command" in
+    build-cache)
+      shift
+      exec "$MAC_BOOTSTRAP_ROOT/bootstrap/build-cache.sh" "$@"
+      ;;
     list)
       [[ $# -eq 1 ]] || { usage >&2; exit 1; }
       list_profiles
